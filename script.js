@@ -224,7 +224,7 @@
         // 规则2: 高CPC警告
         if (highestCPC.cpc > CPC_HIGH) {
             suggestions.push({
-                type: "critical", icon: "\u{1F534}",
+                type: "critical", icon: "🔴",
                 title: highestCPC.name + " CPC 偏高（" + formatMoney(highestCPC.cpc, 2) + "），建议调整出价策略",
                 detail: "CPC 超过 " + formatMoney(CPC_HIGH, 2) + "，可能原因：竞争激烈或人群过窄。建议：1) 适当降低出价 5%-10%；2) 扩展相似人群定向；3) 避开高峰竞价时段（20:00-22:00）。",
             });
@@ -252,7 +252,7 @@
         });
         lowCPCChannels.slice(0, 2).forEach(function (ch) {
             suggestions.push({
-                type: "info", icon: "\u{1F4A1}",
+                type: "info", icon: "💡",
                 title: ch.name + " CPC 较低（" + formatMoney(ch.cpc, 2) + "），流量成本优势明显",
                 detail: ch.name + "流量意图明确，CPC 成本可控。建议：1) 扩展高意向关键词/兴趣标签；2) 增加再营销投放；3) 尝试多广告位组合投放。",
             });
