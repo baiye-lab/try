@@ -1,5 +1,6 @@
 /* ==============================================
    广告投放日报 - 数据与逻辑
+   设计系统: Stitch Ad Dashboard Pro
    ============================================== */
 
 (function () {
@@ -22,7 +23,7 @@
         { name: "百度",     imp: 141500, click: 4245,  spend: 5620,  conv: 205 },
     ];
 
-    // 计算衍生指标 + 汇总（单次遍历）
+    // 计算衍生指标 + 汇总
     var totalImp = 0, totalClick = 0, totalSpend = 0, totalConv = 0;
     channels.forEach(function (ch) {
         ch.ctr = ch.click / ch.imp * 100;
@@ -86,17 +87,17 @@
 
     function getChangeDisplay(change, good) {
         if (change === 0) {
-            return { cls: "neutral", text: "→" };
+            return { cls: "neutral", arrow: "→", text: "持平" };
         }
         var isUp = change > 0;
         var arrow = isUp ? "▲" : "▼";
         var text = arrow + " " + Math.abs(change).toFixed(1) + "%";
 
         if (good === "neutral") {
-            return { cls: "neutral", text: text };
+            return { cls: "neutral", arrow: arrow, text: text };
         }
         var positive = (good === "up" && isUp) || (good === "down" && !isUp);
-        return { cls: positive ? "up" : "down", text: text };
+        return { cls: positive ? "up" : "down", arrow: arrow, text: text };
     }
 
     // --- 渲染核心指标卡片 ---
@@ -145,11 +146,12 @@
             }).join("") +
             "</tr>";
 
-        // tbody
+        // tbody - 各渠道行
         var bodyHtml = "";
+        var channelColors = ["#adc6ff", "#ddb7ff", "#ffb786", "#4d8eff"];
+        var channelIcons = ["●", "◆", "▲", "■"];
 
-        // 各渠道行
-        channels.forEach(function (ch) {
+        channels.forEach(function (ch, idx) {
             bodyHtml += "<tr>";
             columns.forEach(function (col) {
                 var val = ch[col.key];
@@ -162,10 +164,12 @@
                 }
 
                 if (col.format === "text") {
-                    bodyHtml += '<td class="channel-name">' + val + "</td>";
+                    bodyHtml += '<td><span class="channel-dot" style="color:' +
+                        channelColors[idx] + '">' + channelIcons[idx] + '</span> ' +
+                        val + '</td>';
                 } else {
                     bodyHtml += '<td class="' + extraClass + '">' +
-                        formatValue(val, col.format) + "</td>";
+                        formatValue(val, col.format) + '</td>';
                 }
             });
             bodyHtml += "</tr>";
@@ -173,7 +177,7 @@
 
         // 合计行
         var totals = {
-            name: "📋 合计",
+            name: "合计",
             imp: totalImp, click: totalClick, ctr: totalCTR,
             spend: totalSpend, cpc: totalCPC, conv: totalConv, cpa: totalCPA,
         };
@@ -192,7 +196,6 @@
 
     // --- 生成优化建议 ---
     function generateSuggestions() {
-        // 单次遍历找出所有极值渠道
         var lowestCTR  = channels[0];
         var highestCPC = channels[0];
         var highestCPA = channels[0];
@@ -221,7 +224,7 @@
         // 规则2: 高CPC警告
         if (highestCPC.cpc > CPC_HIGH) {
             suggestions.push({
-                type: "critical", icon: "🔴",
+                type: "critical", icon: "\u{1F534}",
                 title: highestCPC.name + " CPC 偏高（" + formatMoney(highestCPC.cpc, 2) + "），建议调整出价策略",
                 detail: "CPC 超过 " + formatMoney(CPC_HIGH, 2) + "，可能原因：竞争激烈或人群过窄。建议：1) 适当降低出价 5%-10%；2) 扩展相似人群定向；3) 避开高峰竞价时段（20:00-22:00）。",
             });
@@ -243,13 +246,13 @@
             detail: "该渠道 CTR " + bestChannel.ctr.toFixed(2) + "% / 转化成本 " + formatMoney(bestChannel.cpa, 2) + "，效率领先。建议：1) 日预算提高 20%-30%；2) 复制高效素材到其他渠道测试；3) 拓展该渠道的相似人群包。",
         });
 
-        // 规则5: 低成本渠道识别（通用化，不再硬编码"百度"）
+        // 规则5: 低成本渠道识别
         var lowCPCChannels = channels.filter(function (ch) {
             return ch.cpc < CPC_LOW_INFO && ch.name !== bestChannel.name;
         });
         lowCPCChannels.slice(0, 2).forEach(function (ch) {
             suggestions.push({
-                type: "info", icon: "💡",
+                type: "info", icon: "\u{1F4A1}",
                 title: ch.name + " CPC 较低（" + formatMoney(ch.cpc, 2) + "），流量成本优势明显",
                 detail: ch.name + "流量意图明确，CPC 成本可控。建议：1) 扩展高意向关键词/兴趣标签；2) 增加再营销投放；3) 尝试多广告位组合投放。",
             });
@@ -310,12 +313,28 @@
         }
     }
 
+    // --- 卡片微交互 ---
+    function bindInteractions() {
+        document.querySelectorAll(".metric-card").forEach(function (card) {
+            card.addEventListener("mousedown", function () {
+                card.style.transform = "translateY(-2px) scale(0.98)";
+            });
+            card.addEventListener("mouseup", function () {
+                card.style.transform = "translateY(-4px)";
+            });
+            card.addEventListener("mouseleave", function () {
+                card.style.transform = "";
+            });
+        });
+    }
+
     // --- 启动 ---
     function init() {
         renderHeaderDate();
         renderMetrics();
         renderTable();
         renderSuggestions();
+        bindInteractions();
     }
 
     if (document.readyState === "loading") {

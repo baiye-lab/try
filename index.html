@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="广告投放日报 - 核心指标、渠道数据、优化建议一目了然">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="theme-color" content="#10131a">
     <meta name="color-scheme" content="dark">
     <title>广告投放日报</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%230d1117' width='100' height='100' rx='20'/%3E%3Crect fill='%2358a6ff' x='15' y='55' width='15' height='30' rx='3'/%3E%3Crect fill='%233fb950' x='35' y='38' width='15' height='47' rx='3'/%3E%3Crect fill='%23d29922' x='55' y='22' width='15' height='63' rx='3'/%3E%3Crect fill='%23f85149' x='75' y='32' width='15' height='53' rx='3'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%2310131a' width='100' height='100' rx='20'/%3E%3Crect fill='%23adc6ff' x='15' y='55' width='15' height='30' rx='3'/%3E%3Crect fill='%23ddb7ff' x='35' y='38' width='15' height='47' rx='3'/%3E%3Crect fill='%23ffb786' x='55' y='22' width='15' height='63' rx='3'/%3E%3Crect fill='%23ffb4ab' x='75' y='32' width='15' height='53' rx='3'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="antialiased">
     <div class="app">
+        <!-- Header -->
         <header class="header">
             <div class="header-content">
                 <div class="header-left">
-                    <h1 class="header-title">📊 广告投放日报</h1>
+                    <h1 class="header-title">广告投放日报</h1>
                     <span class="header-badge">当日数据</span>
                 </div>
                 <div class="header-right">
@@ -54,7 +58,7 @@
                     <h2 class="section-title">智能优化建议</h2>
                     <span class="section-subtitle">基于今日数据自动生成</span>
                 </div>
-                <div class="suggestions-list" id="suggestionsList"></div>
+                <div class="suggestions-grid" id="suggestionsList"></div>
             </section>
         </main>
 
@@ -62,12 +66,14 @@
             <p>数据更新时间：<span id="updateTime"></span> | 数据来源：广告投放平台汇总</p>
         </footer>
     </div>
+
     <noscript>
         <div class="noscript-warning">
             <strong>⚠️ JavaScript 已被禁用</strong>
-            <p>本页面需要启用 JavaScript 来渲染数据仪表盘。请在浏览器设置中开启 JavaScript 后刷新页面。</p>
+            <p>本页面需要启用 JavaScript 来渲染数据仪表盘。请在浏览器中开启 JavaScript 后刷新页面。</p>
         </div>
     </noscript>
+
     <script src="script.js"></script>
 </body>
 </html>
